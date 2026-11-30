@@ -3,7 +3,7 @@
 **Which personal-loan applicants should an Indian bank approve, and is Account Aggregator
 bank-statement data worth paying for?**
 
-🔗 **Live app:** [ADD LINK AFTER DEPLOY] · 📓 **Notebook:** [`notebooks/credit_risk_engine.ipynb`](notebooks/credit_risk_engine.ipynb)
+🔗 **Live app:** [https://samarth-credit-risk.streamlit.app/] · 📓 **Notebook:** [`notebooks/credit_risk_engine.ipynb`](notebooks/credit_risk_engine.ipynb)
 
 An end-to-end credit decisioning system: risk model, approval policy, business case, and a
 deployed app with explainable decisions, counter-offers and an RBI-style Key Facts Statement.
