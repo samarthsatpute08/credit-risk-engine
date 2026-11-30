@@ -1,0 +1,216 @@
+{
+  "policies": [
+    {
+      "Policy": "Approve all",
+      "Approval %": 100.0,
+      "Default % (approved)": 7.91,
+      "Loss Rs Cr": 56.77,
+      "Interest income Rs Cr": 80.85,
+      "Net profit Rs Cr": 24.08
+    },
+    {
+      "Policy": "Rule: CIBIL>=700 & FOIR<=60%",
+      "Approval %": 50.8,
+      "Default % (approved)": 2.3,
+      "Loss Rs Cr": 7.22,
+      "Interest income Rs Cr": 37.02,
+      "Net profit Rs Cr": 29.8
+    },
+    {
+      "Policy": "Model @ same approval as rule",
+      "Approval %": 50.8,
+      "Default % (approved)": 0.96,
+      "Loss Rs Cr": 3.39,
+      "Interest income Rs Cr": 40.34,
+      "Net profit Rs Cr": 36.95
+    },
+    {
+      "Policy": "Model: profit-max PD<=18% (chosen on train) + FOIR knock-out",
+      "Approval %": 75.0,
+      "Default % (approved)": 3.15,
+      "Loss Rs Cr": 14.99,
+      "Interest income Rs Cr": 65.98,
+      "Net profit Rs Cr": 50.99
+    }
+  ],
+  "bands": [
+    {
+      "band": "High (decline)",
+      "applicants": 3746,
+      "default_rate": 0.2221035771489589
+    },
+    {
+      "band": "Low (auto-approve)",
+      "applicants": 7734,
+      "default_rate": 0.011507628652702353
+    },
+    {
+      "band": "Medium (review / higher rate)",
+      "applicants": 3520,
+      "default_rate": 0.07528409090909091
+    }
+  ],
+  "aa_case": {
+    "auc_bureau": 0.8553,
+    "auc_with_aa": 0.8821,
+    "default_bureau": 2.61,
+    "default_with_aa": 2.09,
+    "net_gain_cr": 2.24,
+    "breakeven_per_pull": 1524
+  },
+  "test_size": 15000,
+  "model_card": {
+    "version": "1.0",
+    "trained_on": "2026-11-30",
+    "algorithm": "Logistic regression (champion over tuned XGBoost on 5-fold CV)",
+    "data": "Simulated Indian personal-loan book: 35,000 train / 15,000 test applicants, default rate 7.9%, calibrated to RBI asset-quality data",
+    "features": "12 bureau + 6 bank-statement + 3 categorical",
+    "test_auc": 0.8821,
+    "test_gini": 0.764,
+    "test_ks": 0.605,
+    "cutoff": 0.185,
+    "calibration": [
+      {
+        "decile": 1,
+        "avg_predicted_pd": 0.0011,
+        "actual_default_rate": 0.0
+      },
+      {
+        "decile": 2,
+        "avg_predicted_pd": 0.0035,
+        "actual_default_rate": 0.0033
+      },
+      {
+        "decile": 3,
+        "avg_predicted_pd": 0.0068,
+        "actual_default_rate": 0.006
+      },
+      {
+        "decile": 4,
+        "avg_predicted_pd": 0.0113,
+        "actual_default_rate": 0.014
+      },
+      {
+        "decile": 5,
+        "avg_predicted_pd": 0.018,
+        "actual_default_rate": 0.0227
+      },
+      {
+        "decile": 6,
+        "avg_predicted_pd": 0.0285,
+        "actual_default_rate": 0.032
+      },
+      {
+        "decile": 7,
+        "avg_predicted_pd": 0.0453,
+        "actual_default_rate": 0.044
+      },
+      {
+        "decile": 8,
+        "avg_predicted_pd": 0.076,
+        "actual_default_rate": 0.0793
+      },
+      {
+        "decile": 9,
+        "avg_predicted_pd": 0.1462,
+        "actual_default_rate": 0.158
+      },
+      {
+        "decile": 10,
+        "avg_predicted_pd": 0.4368,
+        "actual_default_rate": 0.4313
+      }
+    ],
+    "fairness": {
+      "city_tier": [
+        {
+          "city_tier": "1",
+          "applicants": 6033,
+          "approval_rate": 0.754,
+          "default_rate_if_approved": 0.031,
+          "approval_ratio_vs_highest": 1.0
+        },
+        {
+          "city_tier": "2",
+          "applicants": 5215,
+          "approval_rate": 0.744,
+          "default_rate_if_approved": 0.032,
+          "approval_ratio_vs_highest": 0.986
+        },
+        {
+          "city_tier": "3",
+          "applicants": 3752,
+          "approval_rate": 0.753,
+          "default_rate_if_approved": 0.031,
+          "approval_ratio_vs_highest": 0.998
+        }
+      ],
+      "age_group": [
+        {
+          "age_group": "21-25",
+          "applicants": 1867,
+          "approval_rate": 0.746,
+          "default_rate_if_approved": 0.04,
+          "approval_ratio_vs_highest": 0.986
+        },
+        {
+          "age_group": "26-35",
+          "applicants": 3804,
+          "approval_rate": 0.75,
+          "default_rate_if_approved": 0.028,
+          "approval_ratio_vs_highest": 0.992
+        },
+        {
+          "age_group": "36-45",
+          "applicants": 3772,
+          "approval_rate": 0.743,
+          "default_rate_if_approved": 0.03,
+          "approval_ratio_vs_highest": 0.983
+        },
+        {
+          "age_group": "46-60",
+          "applicants": 5557,
+          "approval_rate": 0.757,
+          "default_rate_if_approved": 0.031,
+          "approval_ratio_vs_highest": 1.0
+        }
+      ],
+      "employment_type": [
+        {
+          "employment_type": "Salaried-Govt",
+          "applicants": 2200,
+          "approval_rate": 0.771,
+          "default_rate_if_approved": 0.021,
+          "approval_ratio_vs_highest": 1.0
+        },
+        {
+          "employment_type": "Salaried-Private",
+          "applicants": 8239,
+          "approval_rate": 0.75,
+          "default_rate_if_approved": 0.033,
+          "approval_ratio_vs_highest": 0.973
+        },
+        {
+          "employment_type": "Self-Employed",
+          "applicants": 4561,
+          "approval_rate": 0.741,
+          "default_rate_if_approved": 0.034,
+          "approval_ratio_vs_highest": 0.962
+        }
+      ]
+    },
+    "psi_bin_edges": [
+      2e-05,
+      0.00216,
+      0.00499,
+      0.0089,
+      0.01452,
+      0.02278,
+      0.03563,
+      0.05779,
+      0.10247,
+      0.21877,
+      0.99733
+    ]
+  }
+}

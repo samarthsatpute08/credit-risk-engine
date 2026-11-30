@@ -1,0 +1,9 @@
+ipykernel
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+# macOS: XGBoost also requires the OpenMP runtime: brew install libomp
+xgboost
+shap
